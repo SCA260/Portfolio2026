@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lecteur de document | SCA260</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="reader-page">
+    <div class="reader-bar">
+        <a href="index.html#documents" class="link-btn"><i class="fas fa-arrow-left"></i> Retour</a>
+        <h1 id="title">Document</h1>
+    </div>
+    <iframe id="viewer" title="Lecteur de document"></iframe>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const id = params.get('id');
+        const pdf = params.get('pdf');
+        const viewer = document.getElementById('viewer');
+
+        if (id && /^[\w-]+$/.test(id)) {
+            // Fichier Google Drive (consultation)
+            viewer.src = 'https://drive.google.com/file/d/' + id + '/preview';
+        } else if (pdf && /^Documents\/[\w\-\/.]+\.pdf$/.test(pdf) && !pdf.includes('..')) {
+            // PDF local du site (repli)
+            viewer.src = pdf;
+        }
+
+        const titre = params.get('titre') || 'Document';
+        document.getElementById('title').textContent = titre;
+        document.title = titre + ' | SCA260';
+    </script>
+</body>
+</html>
