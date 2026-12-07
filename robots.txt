@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://sca260.github.io/Portfolio2026/sitemap.xml
