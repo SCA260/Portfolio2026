@@ -88,3 +88,42 @@ carousels.forEach(carousel => {
     // On démarre le carrousel automatique dès le chargement de la page
     startSlideShow();
 });
+
+const video = document.getElementById('showreelVideo');
+const progressContainer = document.getElementById('progressContainer');
+const progressFill = document.getElementById('progressFill');
+
+let isDragging = false;
+
+// Met à jour la barre quand la vidéo avance
+video.addEventListener('timeupdate', () => {
+    if (!isDragging && video.duration) {
+        const percent = (video.currentTime / video.duration) * 100;
+        progressFill.style.width = `${percent}%`;
+    }
+});
+
+// Calcule la position dans la vidéo selon le clic ou le glisser
+function seekVideo(e) {
+    if (!video.duration) return;
+    const rect = progressContainer.getBoundingClientRect();
+    const pos = Math.min(Math.max(0, e.clientX - rect.left), rect.width);
+    const percent = pos / rect.width;
+    progressFill.style.width = `${percent * 100}%`;
+    video.currentTime = percent * video.duration;
+}
+
+progressContainer.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    seekVideo(e);
+});
+
+window.addEventListener('mousemove', (e) => {
+    if (isDragging) {
+        seekVideo(e);
+    }
+});
+
+window.addEventListener('mouseup', () => {
+    isDragging = false;
+});

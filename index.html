@@ -152,23 +152,28 @@
         </div>
     </section>
 
-    <section id="showreel" class="reveal">
-        <div class="container">
-            <h2 class="section-title">Trailer:</h2>
-            <div class="video-wrapper">
-                <video
-                    autoplay
-                    loop
-                    muted
-                    playsinline
-                    class="showreel-video"
-                    poster="Images/Runner.jpg">
-                    <source src="Videos/Portfolio_video_extraits_Gameplay_480p.mp4" type="video/mp4">
-                </video>
+   <section id="showreel" class="reveal">
+    <div class="container">
+        <h2 class="section-title">Trailer:</h2>
+        <div class="video-wrapper">
+            <video
+                id="showreelVideo"
+                autoplay
+                loop
+                muted
+                playsinline
+                class="showreel-video"
+                poster="Images/Runner.jpg">
+                <source src="Videos/Portfolio_video_extraits_Gameplay_480p.mp4" type="video/mp4">
+            </video>
+
+            <!-- Barre de progression uniquement -->
+            <div class="progress-bar-container" id="progressContainer" title="Se déplacer dans la vidéo">
+                <div class="progress-bar-fill" id="progressFill"></div>
             </div>
         </div>
-    </section>
-
+    </div>
+</section>
     <section id="projects" class="reveal">
         <h2 class="section-title">Mes Projets</h2>
         <div class="projects-grid">
